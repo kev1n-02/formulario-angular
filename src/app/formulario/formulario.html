@@ -1,0 +1,182 @@
+<div class="fondo">
+  <div class="contenedor">
+    <h2>Formulario de Registro</h2>
+    <p class="subtitulo">Completa tus datos personales</p>
+
+    <form #formulario="ngForm" (ngSubmit)="guardarDatos(formulario)">
+
+      <!-- NOMBRE -->
+      <div class="campo">
+        <label for="nombre">Nombre</label>
+        <input
+          type="text"
+          id="nombre"
+          name="nombre"
+          [(ngModel)]="nombre"
+          #nombreInput="ngModel"
+          required
+          minlength="3"
+          pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$"
+          (keypress)="soloLetras($event)"
+          placeholder="Ingresa tu nombre"
+        />
+        <div class="error" *ngIf="nombreInput.invalid && nombreInput.touched">
+          <small *ngIf="nombreInput.errors?.['required']">El nombre es obligatorio.</small>
+          <small *ngIf="nombreInput.errors?.['minlength']">Debe tener al menos 3 letras.</small>
+          <small *ngIf="nombreInput.errors?.['pattern']">Solo se permiten letras.</small>
+        </div>
+      </div>
+
+      <!-- APELLIDO -->
+      <div class="campo">
+        <label for="apellido">Apellido</label>
+        <input
+          type="text"
+          id="apellido"
+          name="apellido"
+          [(ngModel)]="apellido"
+          #apellidoInput="ngModel"
+          required
+          minlength="3"
+          pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$"
+          (keypress)="soloLetras($event)"
+          placeholder="Ingresa tu apellido"
+        />
+        <div class="error" *ngIf="apellidoInput.invalid && apellidoInput.touched">
+          <small *ngIf="apellidoInput.errors?.['required']">El apellido es obligatorio.</small>
+          <small *ngIf="apellidoInput.errors?.['minlength']">Debe tener al menos 3 letras.</small>
+          <small *ngIf="apellidoInput.errors?.['pattern']">Solo se permiten letras.</small>
+        </div>
+      </div>
+
+      <!-- EDAD -->
+      <div class="campo">
+        <label for="edad">Edad</label>
+        <input
+          type="text"
+          id="edad"
+          name="edad"
+          [(ngModel)]="edad"
+          #edadInput="ngModel"
+          required
+          pattern="^[0-9]+$"
+          min="18"
+          max="100"
+          (keypress)="soloNumeros($event)"
+          placeholder="Ingresa tu edad"
+        />
+        <div class="error" *ngIf="edadInput.invalid && edadInput.touched">
+          <small *ngIf="edadInput.errors?.['required']">La edad es obligatoria.</small>
+          <small *ngIf="edadInput.errors?.['pattern']">Solo se permiten números.</small>
+        </div>
+      </div>
+
+      <!-- CÉDULA -->
+      <div class="campo">
+        <label for="cedula">Cédula</label>
+        <input
+          type="text"
+          id="cedula"
+          name="cedula"
+          [(ngModel)]="cedula"
+          #cedulaInput="ngModel"
+          required
+          pattern="^[0-9]{10}$"
+          maxlength="10"
+          minlength="10"
+          (keypress)="soloNumeros($event)"
+          placeholder="Ingresa tu cédula"
+        />
+        <div class="error" *ngIf="cedulaInput.invalid && cedulaInput.touched">
+          <small *ngIf="cedulaInput.errors?.['required']">La cédula es obligatoria.</small>
+          <small *ngIf="cedulaInput.errors?.['pattern']">La cédula debe tener exactamente 10 dígitos.</small>
+        </div>
+      </div>
+
+      <!-- CORREO -->
+      <div class="campo">
+        <label for="correo">Correo</label>
+        <input
+          type="email"
+          id="correo"
+          name="correo"
+          [(ngModel)]="correo"
+          #correoInput="ngModel"
+          required
+          email
+          placeholder="ejemplo@correo.com"
+        />
+        <div class="error" *ngIf="correoInput.invalid && correoInput.touched">
+          <small *ngIf="correoInput.errors?.['required']">El correo es obligatorio.</small>
+          <small *ngIf="correoInput.errors?.['email']">Ingresa un correo válido.</small>
+        </div>
+      </div>
+
+      <!-- TELÉFONO -->
+      <div class="campo">
+        <label for="telefono">Número de Teléfono</label>
+        <input
+          type="text"
+          id="telefono"
+          name="telefono"
+          [(ngModel)]="telefono"
+          #telefonoInput="ngModel"
+          required
+          pattern="^[0-9]{10}$"
+          maxlength="10"
+          minlength="10"
+          (keypress)="soloNumeros($event)"
+          placeholder="Ingresa tu teléfono"
+        />
+        <div class="error" *ngIf="telefonoInput.invalid && telefonoInput.touched">
+          <small *ngIf="telefonoInput.errors?.['required']">El teléfono es obligatorio.</small>
+          <small *ngIf="telefonoInput.errors?.['pattern']">El teléfono debe tener 10 dígitos.</small>
+        </div>
+      </div>
+
+      <!-- CIUDADANÍA -->
+      <div class="campo">
+        <label for="ciudadania">Ciudadanía</label>
+        <input
+          type="text"
+          id="ciudadania"
+          name="ciudadania"
+          [(ngModel)]="ciudadania"
+          #ciudadaniaInput="ngModel"
+          required
+          pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$"
+          (keypress)="soloLetras($event)"
+          placeholder="Ej: Ecuatoriana"
+        />
+        <div class="error" *ngIf="ciudadaniaInput.invalid && ciudadaniaInput.touched">
+          <small *ngIf="ciudadaniaInput.errors?.['required']">La ciudadanía es obligatoria.</small>
+          <small *ngIf="ciudadaniaInput.errors?.['pattern']">Solo se permiten letras.</small>
+        </div>
+      </div>
+
+      <!-- SEXO -->
+      <div class="campo">
+        <label for="sexo">Sexo</label>
+        <select
+          id="sexo"
+          name="sexo"
+          [(ngModel)]="sexo"
+          #sexoInput="ngModel"
+          required
+        >
+          <option value="">Seleccione una opción</option>
+          <option value="Masculino">Masculino</option>
+          <option value="Femenino">Femenino</option>
+          <option value="Otro">Otro</option>
+        </select>
+        <div class="error" *ngIf="sexoInput.invalid && sexoInput.touched">
+          <small *ngIf="sexoInput.errors?.['required']">Debes seleccionar una opción.</small>
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="formulario.invalid">
+        Guardar Información
+      </button>
+    </form>
+  </div>
+</div>
